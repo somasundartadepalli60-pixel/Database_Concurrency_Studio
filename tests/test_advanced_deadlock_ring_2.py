@@ -1,0 +1,11 @@
+﻿import unittest
+from engine import simulate
+
+class ConcurrencyRegression(unittest.TestCase):
+    def test_scenario(self):
+        operations = [{'tx': 't0', 'action': 'begin'}, {'tx': 't1', 'action': 'begin'}, {'tx': 't0', 'action': 'write', 'key': 'k0', 'value': 0}, {'tx': 't1', 'action': 'write', 'key': 'k1', 'value': 1}, {'tx': 't0', 'action': 'read', 'key': 'k1'}, {'tx': 't1', 'action': 'read', 'key': 'k0'}]
+        result = simulate(operations)
+        self.assertEqual(result["metrics"]["deadlock"], 1)
+        self.assertEqual(result["events"][-1]["status"], "deadlock")
+        self.assertEqual(result["metrics"]["blocked"], 1)
+
