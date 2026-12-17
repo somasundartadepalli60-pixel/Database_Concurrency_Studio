@@ -1,0 +1,2 @@
+# Database Concurrency Studio
+Run `python app.py` and open http://127.0.0.1:8000. Python 3.10+; no dependencies. Run `python -m unittest discover -s tests` for generated parameterized regression cases. Educational exclusive-lock model, not a production database. Blocked operations must be retried explicitly. Rollback discards uncommitted writes; the commit log is illustrative, not durable crash recovery. No user accounts; local session isolation only. Browser rendering and security audit not verified.
